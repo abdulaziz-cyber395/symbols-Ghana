@@ -1,0 +1,327 @@
+/* ================================================================
+   RESPONSIVE STYLES — Mobile, Tablet, and Desktop Breakpoints
+   
+   This file controls how the website looks on different screen sizes.
+   Load this AFTER all other CSS files in your HTML.
+   ================================================================ */
+
+/* Base responsive */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  padding: 0 clamp(16px, 4vw, 60px);
+}
+
+.section {
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+
+/* Tablet & Mobile Header (already handled in layout.css) */
+
+/* Tablet (<=900px) */
+@media (max-width: 900px) {
+  /* Content grids */
+  .content-grid,
+  .content-grid.aside {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .content-grid.flip {
+    direction: ltr;
+  }
+
+  .facts-aside {
+    margin-top: var(--sp-5);
+  }
+
+  /* Home page */
+  .why-row {
+    grid-template-columns: 1fr;
+  }
+
+  .why-row--flip {
+    direction: ltr;
+  }
+
+  .why-image {
+    min-height: 280px;
+  }
+
+  .why-text {
+    padding: var(--sp-6) var(--sp-5);
+  }
+
+  /* Symbols page */
+  .color-cards,
+  .designer-feature,
+  .coa-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .designer-portrait img {
+    height: 260px;
+  }
+
+  /* Anthem page */
+  .composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Pledge page */
+  .pledge-breakdown-item {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
+  /* Components */
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stat-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .accordion details {
+    margin-bottom: var(--sp-4);
+  }
+
+  .card {
+    padding: var(--sp-5);
+  }
+
+  .quote-box {
+    padding: var(--sp-5);
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile (<=600px) */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .hero p {
+    font-size: var(--text-md);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+  }
+
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  /* Symbol cards */
+  .symbol-cards,
+  .color-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Anthem */
+  .anthem-box {
+    padding: var(--sp-5);
+  }
+
+  .verse-lines {
+    font-size: var(--text-md);
+  }
+
+  /* Pledge */
+  .pledge-card {
+    padding: var(--sp-6) var(--sp-5);
+  }
+
+  .pledge-breakdown-item {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
+  .pbi-line {
+    font-size: var(--text-sm);
+  }
+
+  /* Headings */
+  .section-heading {
+    font-size: var(--text-xl);
+  }
+
+  .section-heading::after {
+    width: 40px;
+    height: 2px;
+  }
+
+  /* Quote */
+  .quote-box {
+    padding: var(--sp-4);
+  }
+
+  .quote-box::before {
+    font-size: 48px;
+    top: -8px;
+    left: 16px;
+  }
+
+  /* Facts */
+  .facts-aside {
+    margin-top: var(--sp-5);
+  }
+
+  /* Buttons */
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Audio card */
+  .audio-card {
+    margin-left: calc(-1 * var(--sp-4));
+    margin-right: calc(-1 * var(--sp-4));
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Source list */
+  .source-list {
+    margin-left: calc(-1 * var(--sp-3));
+    margin-right: calc(-1 * var(--sp-3));
+  }
+
+  .source-item {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* Page hero */
+  .page-hero {
+    min-height: auto;
+    padding: var(--sp-8) 0;
+    align-items: center;
+  }
+
+  .page-hero .hero-content {
+    padding-top: var(--sp-7);
+    padding-bottom: var(--sp-5);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(24px, 6vw, 32px);
+    margin-bottom: var(--sp-3);
+  }
+
+  .page-hero .hero-content > p {
+    font-size: var(--text-md);
+    margin-bottom: 0;
+  }
+
+  .page-hero .hero-eyebrow {
+    font-size: 10px;
+  }
+
+  /* Content grid */
+  .content-grid.aside {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .facts-aside {
+    margin-top: 0;
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--border-light);
+  }
+
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--sp-2);
+    text-align: center;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    bottom: 20px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+}
+
+/* Large Desktop (>=1200px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 5vw, 72px);
+  }
+
+  .section {
+    padding: clamp(80px, 10vw, 120px) 0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .site-header,
+  .site-nav,
+  .back-to-top,
+  .hero-scroll-hint,
+  .recite-controls,
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .page-body {
+    padding-top: 0;
+  }
+
+  .section {
+    padding: 20px 0;
+  }
+
+  .section--dark,
+  .site-footer {
+    background: white !important;
+    color: black !important;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 10px;
+    color: #666;
+  }
+}

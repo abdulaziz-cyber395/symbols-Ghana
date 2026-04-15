@@ -1,0 +1,201 @@
+/* ================================================================
+   home.css — Index / Home Page
+   ================================================================ */
+
+/* ── Symbol preview cards ────────────────────────────────────── */
+.symbol-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+  gap: var(--sp-5);
+}
+
+.symbol-card {
+  background: var(--bg-white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: transform var(--t-normal), box-shadow var(--t-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.symbol-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.symbol-card-image {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--gold-pale);
+  position: relative;
+}
+
+
+.symbol-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.symbol-card:hover .symbol-card-image img {
+  transform: scale(1.04);
+}
+
+.symbol-card-body {
+  padding: var(--sp-5);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.symbol-card-body h3 {
+  font-size: var(--text-md);
+  margin-bottom: var(--sp-3);
+  color: var(--navy);
+}
+
+.symbol-card-body p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  flex: 1;
+  line-height: 1.7;
+}
+
+.symbol-card-body .btn {
+  margin-top: var(--sp-5);
+  align-self: flex-start;
+}
+
+/* ── Stats / Numbers strip ───────────────────────────────────── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-cell {
+  padding: var(--sp-6) var(--sp-5);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: var(--sp-2);
+  display: block;
+}
+
+/* ── Why symbols matter — alternating layout ─────────────────── */
+.why-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 440px;
+}
+
+.why-row--flip {
+  direction: rtl;
+}
+
+.why-row--flip>* {
+  direction: ltr;
+}
+
+.why-text {
+  padding: var(--sp-8) clamp(24px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.why-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.why-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.why-image .mp {
+  height: 100%;
+  min-height: 340px;
+  border-radius: 0;
+  border: none;
+}
+
+/* ── Constitution highlight ──────────────────────────────────── */
+.constitution-band {
+  background: var(--navy);
+  padding: var(--sp-9) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.constitution-band::before {
+  content: '1992';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(120px, 18vw, 240px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Patriotism closing section ──────────────────────────────── */
+.patriotism-cta {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.patriotism-cta h2 {
+  color: var(--text-on-dark);
+  margin-bottom: var(--sp-4);
+}
+
+@media (max-width: 768px) {
+  .why-row {
+    grid-template-columns: 1fr;
+  }
+
+  .why-row--flip {
+    direction: ltr;
+  }
+
+  .why-image {
+    min-height: 260px;
+  }
+
+  .why-text {
+    padding: var(--sp-6) var(--sp-4);
+  }
+
+  .stat-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}

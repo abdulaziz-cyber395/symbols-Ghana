@@ -1,0 +1,311 @@
+/* ================================================================
+   global.css — Design System: Variables, Reset, Typography
+   Ghana National Symbols — Midnight Heritage Palette
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+:root {
+  --navy: #0A1628;
+  --gold: #C8912A;
+  --gold-light: #E8B84B;
+  --gold-pale: #FBF3E0;
+  --green: #1E6B4A;
+  --green-pale: #EEF7F2;
+  --crimson: #8B2020;
+
+  --bg-page: #F8F5F0;
+  --bg-white: #FFFFFF;
+  --bg-dark: #0A1628;
+  --bg-footer: #060E1C;
+
+  --text-primary: #1C1A18;
+  --text-secondary: #5C5650;
+  --text-muted: #8C8882;
+  --text-on-dark: #FFFFFF;
+  --text-on-gold: #2A1A00;
+
+  --border-light: rgba(200, 145, 42, 0.18);
+  --border-gold: rgba(200, 145, 42, 0.45);
+  --border-dark: rgba(10, 22, 40, 0.12);
+
+  --font-display: 'Montserrat', sans-serif;
+  --font-body: 'Merriweather', Georgia, serif;
+  --font-ui: 'Montserrat', sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: clamp(20px, 2.5vw, 28px);
+  --text-2xl: clamp(24px, 3.5vw, 40px);
+  --text-3xl: clamp(34px, 5.5vw, 78px);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+
+  --max-w: 1200px;
+  --section-pad: clamp(56px, 8vw, 112px);
+
+  --t-fast: 0.15s ease;
+  --t-normal: 0.3s ease;
+
+  --shadow-sm: 0 2px 8px rgba(10, 22, 40, 0.08);
+  --shadow-md: 0 4px 20px rgba(10, 22, 40, 0.12);
+  --shadow-lg: 0 8px 40px rgba(10, 22, 40, 0.18);
+  --shadow-gold: 0 4px 24px rgba(200, 145, 42, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  color: var(--green);
+}
+
+h3 {
+  font-size: var(--text-xl);
+  color: var(--navy);
+}
+
+h4 {
+  font-size: var(--text-lg);
+  color: var(--navy);
+}
+
+p {
+  margin-bottom: var(--sp-4);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Layout helpers ── */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 60px);
+}
+
+.section {
+  padding: var(--section-pad) 0;
+}
+
+.section--white {
+  background: var(--bg-white);
+}
+
+.section--cream {
+  background: var(--bg-page);
+}
+
+.section--gold {
+  background: var(--gold-pale);
+}
+
+.section--green {
+  background: var(--green-pale);
+}
+
+.section--dark {
+  background: var(--navy);
+  color: var(--text-on-dark);
+}
+
+.section--dark h2 {
+  color: var(--gold-light);
+}
+
+.section--dark h3 {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section--dark p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.d1 {
+  transition-delay: 0.1s;
+}
+
+.reveal.d2 {
+  transition-delay: 0.2s;
+}
+
+.reveal.d3 {
+  transition-delay: 0.3s;
+}
+
+.reveal.d4 {
+  transition-delay: 0.4s;
+}
+
+/* ── Media Placeholders ──
+   Use these wherever a real image/video/audio needs to go.
+   The mp-type tag tells collaborators exactly what content is needed.
+── */
+.mp {
+  width: 100%;
+  border-radius: var(--r-md);
+  border: 2px dashed var(--border-gold);
+  background: var(--gold-pale);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-7) var(--sp-5);
+  text-align: center;
+  gap: var(--sp-3);
+  min-height: 260px;
+}
+
+.mp.mp-hero {
+  min-height: 560px;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+}
+
+.mp.mp-tall {
+  min-height: 420px;
+}
+
+.mp.mp-video {
+  min-height: 380px;
+}
+
+.mp.mp-audio {
+  min-height: 90px;
+  padding: var(--sp-4) var(--sp-5);
+  flex-direction: row;
+  gap: var(--sp-4);
+}
+
+.mp.mp-portrait {
+  min-height: 340px;
+  max-width: 300px;
+}
+
+.mp-badge {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(200, 145, 42, 0.15);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.mp-icon {
+  font-size: 40px;
+  opacity: 0.35;
+  line-height: 1;
+}
+
+.mp-audio .mp-icon {
+  font-size: 28px;
+}
+
+.mp-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.mp-desc {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 400px;
+  line-height: 1.65;
+}
+
+.mp-spec {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-style: italic;
+}
